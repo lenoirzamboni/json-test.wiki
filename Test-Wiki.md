@@ -39,17 +39,18 @@ OnSign TV players inject a Javascript object, named `transportation` into all ru
 The following methods are available on the `transportation` object:
 
   * [`transportation.getData(name)`](#getData)
-  * [`transportation.addEventListener(event, function)`](#addEventListener)
+  * [`transportation.addEventListener(event, func)`](#addEventListener)
   * [`transportation.removeEventListener(event)`](#removeEventListener)
 
+**Note: this object can be expanded in the future to contain other types of information.**
+
 ***
-> **Requires: Android Player 9.2.X
 #### <a name="getData"></a>transportation.getData(name)
+> **Requires: Android Player 9.2.X**
 
 Returns the correspondent value of transportation object model, specified by key `name`.
-This object can be expanded in the future to contain other types of information. 
 
-An empty query like `transportation.getData('')` returns the entire transportation object model as an object.
+An empty query like `transportation.getData('')` returns the entire transportation object model.
 
 Example:
 
@@ -93,10 +94,10 @@ Example:
 ```
 
 ***
-> **Requires: Android Player 9.2.X
-#### <a name="addEventListener"></a>transportation.addEventListener(event, function)
+#### <a name="addEventListener"></a>transportation.addEventListener(event, func)
+> **Requires: Android Player 9.2.X**
 
-Adds an event listener to observe data changes for an specific value of transportation model.
+Adds an event listener to observe data changes for an specific value of transportation model. When data for type `event` changes, the correspondent function `func` will be called.
 
 Example:
 
@@ -112,10 +113,10 @@ Example:
 ```
 
 ***
-> **Requires: Android Player 9.2.X
 #### <a name="removeEventListener"></a>transportation.removeEventListener(event)
+> **Requires: Android Player 9.2.X**
 
-Removes an event listener that was previously added for an specific value from transportation model.
+Removes an event listener that was previously added for an specific event from transportation model.
 
 Example:
 
