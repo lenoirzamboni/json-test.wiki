@@ -4,7 +4,7 @@ OnSign TV players inject a Javascript object, named `transportation` into all ru
 
 > Please, note that the `transportation` object is not available on all platforms, during app previewing or app thumbnailing. Therefore, all uses need to be protected with the standard `try {} catch {}`.
 
-### Object Model:
+### Transportation Object Model:
 
 ```javascript
   {
@@ -42,11 +42,37 @@ The following methods are available on the `transportation` object:
   * [`transportation.addEventListener(event, function)`](#addEventListener)
   * [`transportation.removeEventListener(event)`](#removeEventListener)
 
-
+***
+> **Requires: Android Player 9.2.X
 #### <a name="getData"></a>transportation.getData(name)
 
-Returns a JSON object that bundles information about the player and the current campaign.
-This object can be expanded in the future to contain other types of information.
+Returns the correspondent value of transportation object model, specified by key `name`.
+This object can be expanded in the future to contain other types of information. 
+
+An empty query like `transportation.getData('')` returns the entire transportation object model as an object.
+
+Example:
+
+```javascript
+  // In the example below, it is important to wrap the code using a try/catch statement since the transportation object might not be available;
+  try {
+    // Get entire transportation object model representation from transportation object.
+    var transportationObject = transportation.getData('');
+    // Log entire transportation object:
+    console.log(transportationObject);
+    // Log the trip object:
+    console.log(transportationObject.trip);
+  } catch (ex) {
+    console.error('Transportation object not available');
+  }
+```
+
+Also, values can be accessed separately, for example:
+
+* `vehicle.id`
+* `vehicle.coordinates`
+* `trip.route_id`
+* `trip.route_long_name`
 
 Example:
 
@@ -54,26 +80,39 @@ Example:
   // In the example below, it is important to wrap the code using a try/catch statement since the transportation object might not be available;
   try {
     // Get an object representing the `vehicle` data from the transportation object.
-    var vehicle = transportation.getData('vehicle');
+    var vehicle = transportation.getData('vehicle.id');
     // Log the vehicle id:
     console.log(vehicle.id);
+    // Get an string representing the `route_long_name` data from the transportation.trip object.
+    var trip_route_long_name = transportation.getData('trip.route_long_name');
+    // Log the trip route long name:
+    console.log(trip_route_long_name);
   } catch (ex) {
     console.error('Transportation object not available');
   }
 ```
 
+***
+> **Requires: Android Player 9.2.X
 #### <a name="addEventListener"></a>transportation.addEventListener(event, function)
 
-Adds an event listener for to observe an specific value from transportation model.
+Adds an event listener to observe data changes for an specific value of transportation model.
 
 Example:
 
 ```javascript
-  console.log('Add event listener for vehicle.coordinates:') 
-  f = function(key,value){ console.log(key, value); }
-  transportation.addEventListener('vehicle.coordinates', f);
+  // In the example below, it is important to wrap the code using a try/catch statement since the transportation object might not be available;
+  try {
+   console.log('Add event listener for vehicle.coordinates:') 
+   f = function(key,value){ console.log(key, value); }
+   transportation.addEventListener('vehicle.coordinates', f);
+  } catch (ex) {
+    console.error('Transportation object not available');
+  }
 ```
 
+***
+> **Requires: Android Player 9.2.X
 #### <a name="removeEventListener"></a>transportation.removeEventListener(event)
 
 Removes an event listener that was previously added for an specific value from transportation model.
@@ -81,6 +120,11 @@ Removes an event listener that was previously added for an specific value from t
 Example:
 
 ```javascript
-  console.log('Remove event listener for vehicle.coordinates');
+  // In the example below, it is important to wrap the code using a try/catch statement since the transportation object might not be available;
+  try {
+    console.log('Remove event listener for vehicle.coordinates');
   transportation.removeEventListener('vehicle.coordinates'));
+  } catch (ex) {
+    console.error('Transportation object not available');
+  }
 ```
